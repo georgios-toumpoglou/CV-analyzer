@@ -710,7 +710,10 @@
         e.preventDefault();
         e.stopPropagation();
         dropZone.classList.remove('dragover');
-        if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+        if (e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;   // put the dropped file into the form's <input>
+        handleFile(e.dataTransfer.files[0]);
+    }
     });
 
     function handleFile(file) {

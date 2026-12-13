@@ -135,7 +135,7 @@ def analyze_cv(cv_text, job_description=None):
     prompt = build_prompt(cv_text, job_description)
 
     message = client.messages.create(
-        model='claude-sonnet-4-5',
+        model='claude-sonnet-5-5',
         max_tokens=1500,
         messages=[{'role': 'user', 'content': prompt}]
     )

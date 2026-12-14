@@ -141,11 +141,11 @@ def analyze_cv(cv_text, job_description=None):
     )
 
     # Collect only the text blocks (newer models may also return thinking blocks)
-        raw = ''
-        for block in message.content:
-            if block.type == 'text':
-                raw += block.text
-        raw = raw.strip()
+    raw = ''
+    for block in message.content:
+        if block.type == 'text':
+            raw += block.text
+    raw = raw.strip()
 
     # Strip any accidental markdown fences
     if raw.startswith('```'):
